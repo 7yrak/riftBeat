@@ -165,3 +165,25 @@ nuevo ADR.
   versión `0.2.0` en Android.
 - Reversibilidad: media; los datos y el evaluador pueden migrar a Resources o
   escenas especializadas conservando el contrato.
+
+## ADR-009 - Renovación visual procedural separada de la lógica
+
+- Fecha: 2026-12-22.
+- Estado: aceptada.
+- Problema: el juego se veía muy básico y había que mejorarlo de forma notoria
+  sin arriesgar la jugabilidad ya probada ni sumar licencias de recursos.
+- Alternativas consideradas:
+  - Importar sprites, fuentes y partículas de terceros.
+  - Migrar a nodos `GPUParticles2D` y escenas separadas.
+  - Mantener el dibujo procedural y separarlo en módulos visuales.
+- Decisión: seguir con arte procedural (ADR-006), con un fondo en
+  `scripts/visual/rift_backdrop.gd`, efectos en `scripts/visual/rift_fx.gd` y
+  la sección de dibujo de `game.gd` aislada. Los efectos son de CPU con límite
+  de 220 partículas.
+- Motivo: no agrega licencias ni peso a la APK, funciona igual en GL
+  Compatibility y deja intactas las pruebas de juego.
+- Consecuencias: más primitivas por cuadro; el rendimiento real debe validarse
+  en Android. Las fuentes usan la fuente por defecto de Godot con variaciones
+  de grosor y espaciado.
+- Reversibilidad: alta; cada capa del fondo y cada efecto se puede quitar sin
+  tocar la lógica.
