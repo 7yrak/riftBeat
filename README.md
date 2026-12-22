@@ -99,3 +99,14 @@ hay recursos audiovisuales de terceros.
 - Remoto oficial: `https://github.com/7yrak/RiftBeat.git`
 - Rama principal: `main`
 - Licencia: pendiente de definición.
+
+## Publicar en Ludoteca
+
+Cada versión de este juego queda descargable en Ludoteca, el catálogo privado de APK (regla de Sergio para todos los juegos, también para las tareas que se le pasen a Codex). Se publica sola desde `main`:
+
+1. Sube `version/code` y `version/name` en el preset Android de `export_presets.cfg` y `config/version` en `project.godot`, con el mismo nombre de versión. Un código que ya está publicado no reemplaza la descarga vigente.
+2. Deja el cambio en un PR hacia `main`. El merge lo hace Sergio.
+3. El job de Jenkins `ludoteca-riftbeat` (repositorio `7yrak/ludoteca`) revisa `main` de este repositorio cada 10 minutos. Si cambió, corre `tests/obstacle_system_test.gd` y `tests/smoke_test.gd`, exporta la APK con Godot 4.7.1, comprueba paquete, arquitectura y firma, y la publica. No hay que lanzar nada a mano.
+4. Comprueba en Ludoteca la versión, el código y el SHA-256.
+
+La APK de `release/` y `tools/export_android.ps1` son el flujo manual anterior. Lo que se descarga es la compilación de Ludoteca, así que no hace falta versionar una APK nueva en el repositorio.
