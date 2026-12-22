@@ -545,3 +545,52 @@ ese nuevo commit fuente.
 
 Probar tres partidas de `0.2.0`, responder el cuestionario de
 `docs/OBSTACULOS.md` y usar ese resultado para elegir las primeras combinaciones.
+
+## Sesión 005 - 2026-12-22 America/Santiago
+
+### Objetivo
+
+Mejorar de forma clara el aspecto visual del juego, que se veía muy básico,
+sin cambiar la jugabilidad.
+
+### Estado inicial
+
+- `main` en `c3fea82` (publicación en Ludoteca documentada), versión `0.2.0`.
+- Sin PRs abiertos.
+- Pruebas de obstáculos y smoke en verde con Godot 4.7.1.
+
+### Trabajo realizado
+
+- Nuevo `scripts/visual/rift_backdrop.gd`: fondo en capas con cielo, nebulosas,
+  estrellas con paralaje, portal en franjas que late con el pulso, ciudad,
+  piso en perspectiva, líneas de velocidad y ecualizador.
+- Nuevo `scripts/visual/rift_fx.gd`: partículas, anillos, textos flotantes,
+  destello y sacudida de cámara con límite de 220 partículas.
+- `scripts/game.gd`: se reescribió solo la sección de dibujo y se agregaron
+  ganchos visuales en salto, aterrizaje, cambio, obstáculo superado, golpe,
+  Rift Pulse y fin de partida. Marcas de ritmo sincronizadas con el pulso,
+  silueta en la otra dimensión, HUD en paneles, botones con íconos, portada
+  con tarjetas y pantallas de fin y pausa nuevas.
+- Versión `0.3.0` (`version/code` 4), `CHANGELOG.md` y capturas antes y
+  después en `docs/capturas/`.
+
+### Pruebas y resultados
+
+- `tests/obstacle_system_test.gd`: aprobada.
+- `tests/smoke_test.gd`: aprobada, con nuevas verificaciones de efectos.
+- `tests/capture_preview.gd` con OpenGL sobre Xvfb: cinco capturas generadas.
+- Prueba de 900 cuadros con saltos, cambios, pulsos y pausa: sin errores de
+  script.
+
+### Riesgos o deuda técnica
+
+- El costo de dibujo subió: en render por software (llvmpipe) pasó de unos
+  18 ms a unos 33 ms por cuadro. No representa un teléfono con GPU, pero hay
+  que confirmarlo en el dispositivo.
+- No se exportó la APK en esta sesión; la compila el job de Ludoteca tras el
+  merge.
+
+### Próximo paso recomendado
+
+Probar `0.3.0` desde Ludoteca en Android y, si la animación no va fluida,
+reducir primero las capas del fondo (`rift_backdrop.gd`).

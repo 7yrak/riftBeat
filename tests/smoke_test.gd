@@ -138,6 +138,30 @@ func _run() -> void:
 	)
 
 	game.start_game()
+	game.fx.clear()
+	game.switch_dimension()
+	_check(not game.fx.particles.is_empty(), "Cambiar de dimensión debe emitir partículas.")
+	_check(not game.fx.rings.is_empty(), "Cambiar de dimensión debe emitir un anillo.")
+	game._take_hit()
+	_check(game.fx.shake > 0.0, "Un golpe debe sacudir la cámara.")
+	_check(game.fx.flash > 0.0, "Un golpe debe teñir la pantalla.")
+	game.start_game()
+	_check(
+		is_zero_approx(game.fx.shake) and game.fx.floaters.is_empty(),
+		"start_game() debe limpiar los efectos visuales."
+	)
+	game.obstacles.clear()
+	game._spawn_piece("cracked_block", 0, 400.0)
+	game.activate_rift_pulse()
+	_check(not game.fx.floaters.is_empty(), "Romper un bloque debe mostrar el puntaje flotante.")
+	for _frame in range(240):
+		game._process(1.0 / 60.0)
+	_check(
+		game.fx.particles.size() <= game.fx.MAX_PARTICLES,
+		"Las partículas deben respetar su límite."
+	)
+
+	game.start_game()
 	game.elapsed_time = 45.0
 	game._update_game(0.0)
 	_check(game.game_state == 3, "Sobrevivir 45 segundos debe activar VICTORY.")
@@ -164,7 +188,7 @@ func _contains_piece(items: Array[Dictionary], piece_id: String) -> bool:
 
 func _finish() -> void:
 	if failures.is_empty():
-		print("SMOKE TEST OK: juego, Rift Roll, obstáculos modulares y Rift Pulse.")
+		print("SMOKE TEST OK: juego, Rift Roll, obstáculos modulares, Rift Pulse y efectos visuales.")
 		quit(0)
 	else:
 		print("SMOKE TEST FAIL: %d error(es)." % failures.size())

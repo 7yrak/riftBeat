@@ -9,7 +9,7 @@ entre las dimensiones cyan y magenta al compás de 120 BPM.
 
 - Motor: Godot 4.7.1.
 - Plataforma principal: Android en orientación horizontal.
-- Versión del MVP: `0.2.0`.
+- Versión: `0.3.0` (renovación visual; ver [`CHANGELOG.md`](CHANGELOG.md)).
 - Renderizador: GL Compatibility.
 - APK más reciente: `release/RiftBeat-latest.apk`.
 - Pruebas automatizadas: `tests/smoke_test.gd`.
@@ -58,6 +58,27 @@ introducirán en etapas hasta validar estos tres prototipos.
 El contrato, catálogo y reglas de introducción se mantienen en
 [`docs/OBSTACULOS.md`](docs/OBSTACULOS.md).
 
+## Estilo visual
+
+Desde `0.3.0` todo el arte sigue siendo procedural, sin texturas ni recursos de
+terceros, con estética neón retro en cyan, magenta y dorado:
+
+- `scripts/visual/rift_backdrop.gd`: cielo, estrellas con paralaje, portal que
+  late con el pulso, ciudad, piso en perspectiva y ecualizador.
+- `scripts/visual/rift_fx.gd`: partículas, anillos, textos flotantes, destello y
+  sacudida de cámara (máximo 220 partículas).
+- `scripts/game.gd`: pistas con marcas de ritmo, obstáculos, cubo, HUD, botones
+  y pantallas. La sección visual solo dibuja; no toca puntaje ni colisiones.
+
+Capturas de referencia en [`docs/capturas/`](docs/capturas/). Para regenerarlas
+hace falta un entorno con GPU o Xvfb (no sirve `--headless`):
+
+```powershell
+godot --path . --script res://tests/capture_preview.gd
+```
+
+Las imágenes quedan en `.godot/riftbeat-*.png`.
+
 ## Ejecutar las pruebas
 
 ```powershell
@@ -82,7 +103,9 @@ El script ejecuta las pruebas antes de exportar y actualiza el checksum
 docs/
 ├── BITACORA.md
 ├── DECISIONES.md
-└── ESTADO_ACTUAL.md
+├── ESTADO_ACTUAL.md
+├── OBSTACULOS.md
+└── capturas/
 assets/
 release/
 scenes/
@@ -92,7 +115,8 @@ tools/
 ```
 
 La implementación visual y el sonido del pulso se generan proceduralmente; no
-hay recursos audiovisuales de terceros.
+hay recursos audiovisuales de terceros. La tipografía es la fuente por defecto
+de Godot.
 
 ## Repositorio
 
