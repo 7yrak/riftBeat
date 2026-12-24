@@ -1,6 +1,6 @@
 # Estado actual de RiftBeat
 
-Actualizado: 2026-12-22 America/Santiago
+Actualizado: 2026-12-24 America/Santiago
 
 ## Objetivo general
 
@@ -10,15 +10,15 @@ obstáculos sincronizados a 120 BPM.
 
 ## Situación vigente
 
-- Hito actual: versión `0.3.0` con renovación visual completa (fondo neón,
-  marcas de ritmo, partículas, HUD y menús nuevos) en revisión por PR. La
-  jugabilidad es la misma de `0.2.0`.
+- Hito actual: versión `0.3.1`, en revisión por PR: el botón Atrás de Android
+  pausa la partida en vez de cerrar el juego. La `0.3.0` (renovación visual
+  completa) ya está en `main`. La jugabilidad es la misma de `0.2.0`.
 - Progreso aproximado del MVP ampliado: 84 %; falta validación física de los
   prototipos antes de crear etapas.
 - Última funcionalidad terminada: catálogo modular de 12 piezas y prototipos de
   prensa rítmica, gravedad ligera y bloque destructible con Rift Pulse.
 - Funcionalidad en desarrollo: ninguna; el siguiente paso es prueba física de
-  `0.3.0`, que también valida el rendimiento visual en el teléfono.
+  `0.3.1`, que también valida el rendimiento visual en el teléfono.
 - Publicación: Ludoteca compila y publica `main` con su job de Jenkins; la APK
   de `release/` es la del flujo manual anterior (`0.2.0`).
 - Estado de compilación: APK `0.2.0` generado y validado en
@@ -58,7 +58,7 @@ obstáculos sincronizados a 120 BPM.
 
 ## Próxima tarea exacta
 
-Tras el merge de `0.3.0`, descargar la APK desde Ludoteca, probar tres
+Tras el merge de `0.3.1`, descargar la APK desde Ludoteca, probar tres
 partidas en Android, revisar que la animación se vea fluida y responder las
 cinco preguntas de `docs/OBSTACULOS.md`. No crear más etapas antes de registrar
 ese resultado.

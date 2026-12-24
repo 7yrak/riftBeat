@@ -594,3 +594,40 @@ sin cambiar la jugabilidad.
 
 Probar `0.3.0` desde Ludoteca en Android y, si la animación no va fluida,
 reducir primero las capas del fondo (`rift_backdrop.gd`).
+
+## Sesión 006 - 2026-12-24 America/Santiago
+
+### Objetivo
+
+Que el botón Atrás de Android no cierre el juego en plena partida.
+
+### Estado inicial
+
+- `main` en `0719d86`, versión `0.3.0`, sin PRs abiertos.
+- Godot cierra la aplicación con Atrás salvo que el proyecto lo desactive, y el
+  juego no lo desactivaba.
+
+### Trabajo realizado
+
+- `project.godot`: `config/quit_on_go_back=false`.
+- `scripts/game.gd`: Atrás pausa la partida, desde la pausa o el resultado
+  vuelve a la portada y desde la portada sale. La pausa lo indica en el
+  teléfono.
+- Versión `0.3.1` (`version/code` 5) y `CHANGELOG.md`.
+
+### Pruebas y resultados
+
+- `tests/smoke_test.gd`: aprobada, con verificaciones nuevas de Atrás que
+  repiten el recorrido con que Godot 4.7.1 lo entrega en Android.
+- `tests/obstacle_system_test.gd`: aprobada.
+
+### Riesgos o deuda técnica
+
+- Falta probar el botón y el gesto de Atrás en un teléfono real.
+- No se exportó la APK en esta sesión; la compila el job de Ludoteca tras el
+  merge.
+
+### Próximo paso recomendado
+
+Probar `0.3.1` desde Ludoteca en Android, incluido Atrás en medio de una
+partida.

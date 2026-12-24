@@ -166,11 +166,38 @@ func _run() -> void:
 	game._update_game(0.0)
 	_check(game.game_state == 3, "Sobrevivir 45 segundos debe activar VICTORY.")
 
+	# Botón Atrás de Android.
+	_check(not quit_on_go_back, "Godot no debe cerrar solo con Atrás.")
+	_back()
+	_check(game.game_state == 0, "Atrás en el resultado debe volver a la portada.")
+	game.start_game()
+	_back()
+	_check(game.game_state == 1 and game.is_paused, "Atrás debe pausar la partida.")
+	game._handle_pointer(Vector2(640.0, 360.0))
+	_check(game.game_state == 1 and not game.is_paused, "Tocar la pausa debe continuar.")
+	_back()
+	_back()
+	_check(game.game_state == 0 and not game.is_paused, "Atrás en la pausa debe volver a la portada.")
+	_check(game.obstacles.is_empty(), "La portada no debe conservar obstáculos.")
+
 	game.queue_free()
 	await process_frame
 	scene = null
 	await process_frame
 	_finish()
+
+
+## Mismo recorrido que hace Godot 4.7 en Android (Window::_propagate_window_notification).
+func _back() -> void:
+	_walk(root)
+	root.go_back_requested.emit()
+
+
+func _walk(node: Node) -> void:
+	node.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	for child in node.get_children():
+		if not child is Window:
+			_walk(child)
 
 
 func _check(condition: bool, message: String) -> void:

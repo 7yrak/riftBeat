@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones siguen `version/name` del preset Android.
 
+## [0.3.1] - 2026-12-24
+
+### Corregido
+
+- El botón Atrás de Android ya no cierra el juego en plena partida: pausa,
+  desde la pausa o el resultado vuelve a la portada y desde la portada sale.
+
 ## [0.3.0] - 2026-12-22
 
 Renovación visual completa. La jugabilidad, el puntaje, las colisiones y los
