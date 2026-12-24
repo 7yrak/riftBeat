@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones siguen `version/name` del preset Android.
 
+## [0.3.2] - 2026-12-24
+
+### Corregido
+
+- Si entra una llamada o se cambia de app en plena partida, al volver está en
+  pausa en vez de seguir corriendo.
+
 ## [0.3.1] - 2026-12-24
 
 ### Corregido
