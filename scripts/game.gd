@@ -437,6 +437,35 @@ func _toggle_pause() -> void:
 		is_paused = not is_paused
 
 
+func show_title() -> void:
+	game_state = GameState.TITLE
+	is_paused = false
+	active_lane = 0
+	jump_offset = 0.0
+	jump_velocity = 0.0
+	player_rotation = 0.0
+	roll_target = 0.0
+	invulnerability = 0.0
+	current_gravity_scale = 1.0
+	obstacles.clear()
+	jump_trail.clear()
+	if fx != null:
+		fx.clear()
+
+
+## Botón Atrás de Android: pausa la partida, desde la pausa o el resultado
+## vuelve a la portada y desde la portada sale del juego.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if game_state == GameState.TITLE:
+		get_tree().quit()
+	elif game_state == GameState.PLAYING and not is_paused:
+		_toggle_pause()
+	else:
+		show_title()
+
+
 func _handle_primary_action() -> void:
 	match game_state:
 		GameState.TITLE, GameState.GAME_OVER, GameState.VICTORY:
@@ -1685,6 +1714,8 @@ func _draw_pause() -> void:
 	_draw_panel(panel, world_tint, 1.0)
 	_draw_glow_text("PAUSA", Vector2(VIEW_SIZE.x * 0.5, 330.0), 54, COLOR_WHITE, Color(world_tint, 0.4), font_title, true)
 	_draw_text_centered("Toca la pantalla o presiona P para continuar", 378.0, 16, COLOR_MUTED, font_body)
+	if OS.has_feature("mobile"):
+		_draw_text_centered("Atrás vuelve a la portada", 402.0, 16, COLOR_MUTED, font_body)
 
 
 func _draw_panel(rect: Rect2, accent: Color, alpha: float) -> void:
