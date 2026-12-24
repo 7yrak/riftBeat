@@ -631,3 +631,32 @@ Que el botón Atrás de Android no cierre el juego en plena partida.
 
 Probar `0.3.1` desde Ludoteca en Android, incluido Atrás en medio de una
 partida.
+
+## Sesión 007 - 2026-12-24 America/Santiago
+
+### Objetivo
+
+Que la partida quede en pausa al salir de la app.
+
+### Estado inicial
+
+- `main` en `a02ccb2`, versión `0.3.1`, sin PRs abiertos.
+- Al volver de otra app, la partida seguía corriendo de inmediato.
+
+### Trabajo realizado
+
+- `scripts/game.gd`: `NOTIFICATION_APPLICATION_PAUSED` pausa la partida.
+- Versión `0.3.2` (`version/code` 6) y `CHANGELOG.md`.
+
+### Pruebas y resultados
+
+- `tests/smoke_test.gd`: aprobada, con verificaciones nuevas.
+- `tests/obstacle_system_test.gd`: aprobada.
+
+### Riesgos o deuda técnica
+
+- Falta probarlo en un teléfono real. La APK la compila el job de Ludoteca.
+
+### Próximo paso recomendado
+
+Probar `0.3.2` desde Ludoteca, cambiando de app en medio de una partida.

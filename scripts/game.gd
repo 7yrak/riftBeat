@@ -454,8 +454,11 @@ func show_title() -> void:
 
 
 ## Botón Atrás de Android: pausa la partida, desde la pausa o el resultado
-## vuelve a la portada y desde la portada sale del juego.
+## vuelve a la portada y desde la portada sale del juego. Al salir de la app
+## (una llamada, otra app) la partida queda en pausa.
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED and not is_paused:
+		_toggle_pause()
 	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
 		return
 	if game_state == GameState.TITLE:

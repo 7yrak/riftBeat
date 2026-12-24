@@ -180,6 +180,15 @@ func _run() -> void:
 	_check(game.game_state == 0 and not game.is_paused, "Atrás en la pausa debe volver a la portada.")
 	_check(game.obstacles.is_empty(), "La portada no debe conservar obstáculos.")
 
+	# Salir de la app: Android la avisa con este recorrido (scene_tree.cpp de Godot 4.7.1).
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(not game.is_paused, "En la portada no hay nada que pausar.")
+	game.start_game()
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(game.is_paused, "Salir de la app debe pausar la partida.")
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(game.is_paused, "Salir ya en pausa no debe quitarla.")
+
 	game.queue_free()
 	await process_frame
 	scene = null
