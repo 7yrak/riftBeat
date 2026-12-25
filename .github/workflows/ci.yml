@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install Godot 4.7.1
+        shell: bash
+        run: |
+          archive=Godot_v4.7.1-stable_linux.x86_64.zip
+          install_dir="$(mktemp -d "$RUNNER_TEMP/godot.XXXXXX")"
+          cd "$install_dir"
+          curl --fail --silent --show-error --location --retry 3 \
+            --proto '=https' --proto-redir '=https' \
+            --output "$archive" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.7.1-stable/$archive"
+          printf '%s  %s\n' 'c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba' "$archive" | sha256sum --check --strict
+          unzip -q "$archive"
+          install -m 0755 "${archive%.zip}" godot
+          ./godot --version
+          echo "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Import project
+        shell: bash
+        run: |
+          godot --headless --path . --import 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+          if grep -qE '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godot-import.log"; then
+            exit 1
+          fi
+
+      - name: Run headless tests
+        shell: bash
+        run: |
+          status=0
+          for suite in tests/obstacle_system_test.gd tests/smoke_test.gd; do
+            echo "::group::$suite"
+            if ! timeout 600 godot --headless --path . --script "res://$suite" 2>&1 | tee "$RUNNER_TEMP/godot-test.log" ||
+               grep -qE '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godot-test.log"; then
+              echo "::error::$suite failed"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"
