@@ -45,7 +45,7 @@ jobs:
         shell: bash
         run: |
           status=0
-          for suite in tests/obstacle_system_test.gd tests/smoke_test.gd; do
+          for suite in tests/*_test.gd; do
             echo "::group::$suite"
             if ! timeout 600 godot --headless --path . --script "res://$suite" 2>&1 | tee "$RUNNER_TEMP/godot-test.log" ||
                grep -qE '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godot-test.log"; then
